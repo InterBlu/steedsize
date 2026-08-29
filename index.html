@@ -3,10 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light">
 <title>SteedSize — Know What Rug, Every Day</title>
 <meta name="description" content="Free daily rug weight checker for horse owners.">
-<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SteedSize — Know What Rug, Every Day">
+<meta property="og:description" content="Free daily rug weight checker for horse owners.">
+<meta property="og:url" content="https://steedsize.com/">
+<meta property="og:site_name" content="SteedSize">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SteedSize — Know What Rug, Every Day">
+<meta name="twitter:description" content="Free daily rug weight checker for horse owners.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -354,6 +362,23 @@ select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .sg-horse{font-size:40px;animation:trot 0.6s ease infinite alternate;}
 .sg-loading-text{font-size:14px;color:var(--bark-light);margin-top:10px;font-weight:400;}
 .restart-row{text-align:center;margin-top:14px;display:none;}
+/* 5-point fitting check accordion */
+.fit-accordion{background:var(--warm-white);border:1px solid var(--line);border-radius:14px;margin-top:18px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 10px rgba(61,46,30,0.05);}
+.fit-acc-header{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:15px 18px;text-align:left;font-family:'Outfit',sans-serif;}
+.fit-acc-icon{font-size:21px;flex-shrink:0;}
+.fit-acc-titles{flex:1;min-width:0;}
+.fit-acc-title{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;color:var(--mud);line-height:1.15;}
+.fit-acc-sub{display:block;font-size:12px;color:var(--bark-light-aa);margin-top:1px;}
+.fit-acc-chev{font-size:13px;color:var(--bark);transition:transform 0.25s;flex-shrink:0;}
+.fit-accordion.open .fit-acc-chev{transform:rotate(180deg);}
+.fit-acc-body{max-height:0;overflow:hidden;transition:max-height 0.35s ease;}
+.fit-accordion.open .fit-acc-body{max-height:1400px;}
+.fit-acc-inner{padding:2px 18px 16px;border-top:1px solid var(--line);}
+.fit-point{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);}
+.fit-point:last-child{border-bottom:none;}
+.fit-point-num{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--gold-pale);color:var(--bark-light-aa);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;}
+.fit-point-label{font-size:13.5px;font-weight:600;color:var(--mud);margin-bottom:2px;}
+.fit-point-text{font-size:13px;color:var(--bark);line-height:1.5;}
 .restart-row.show{display:block;}
 
 /* EMAIL */
@@ -1287,6 +1312,26 @@ footer{background:var(--mud);padding:24px 20px;border-top:1px solid rgba(255,255
       <div class="tips-title">Things to know when buying</div>
       <div id="tips-list"></div>
     </div>
+    <div class="fit-accordion" id="fit-accordion">
+      <button class="fit-acc-header" onclick="toggleFitCheck()" aria-expanded="false">
+        <span class="fit-acc-icon">📐</span>
+        <span class="fit-acc-titles">
+          <span class="fit-acc-title">The 5-point fitting check</span>
+          <span class="fit-acc-sub">How to check a rug fits properly once it's on</span>
+        </span>
+        <span class="fit-acc-chev">▾</span>
+      </button>
+      <div class="fit-acc-body">
+        <div class="fit-acc-inner">
+          <div class="fit-point"><div class="fit-point-num">1</div><div><div class="fit-point-label">Chest</div><div class="fit-point-text">The rug should overlap easily. You should be able to slide your hand down the shoulder and chest area without meeting resistance.</div></div></div>
+          <div class="fit-point"><div class="fit-point-num">2</div><div><div class="fit-point-label">Withers</div><div class="fit-point-text">The rug should sit 2–4 inches in front of the withers to prevent pressure and rubbing. It should never pinch down directly on top of them.</div></div></div>
+          <div class="fit-point"><div class="fit-point-num">3</div><div><div class="fit-point-label">Belly</div><div class="fit-point-text">Fasten the cross surcingles so they cross in the centre of the belly. You should be able to comfortably fit a hand's breadth (four fingers vertically) between the straps and the horse's underside.</div></div></div>
+          <div class="fit-point"><div class="fit-point-num">4</div><div><div class="fit-point-label">Leg straps</div><div class="fit-point-text">If used, fasten them individually — not looped together in a figure-eight. Leave a hand's width of space between the leg and the strap to prevent chafing.</div></div></div>
+          <div class="fit-point"><div class="fit-point-num">5</div><div><div class="fit-point-label">Tail</div><div class="fit-point-text">With the horse's head lowered in a grazing position, the back of the rug should rest at the top of the tail.</div></div></div>
+        </div>
+      </div>
+    </div>
+
     <div class="restart-row" id="restart-row">
       <button class="btn-s" onclick="sgRestart()">← Start again for a different horse</button>
     </div>
@@ -1340,7 +1385,7 @@ footer{background:var(--mud);padding:24px 20px;border-top:1px solid rgba(255,255
       <a href="/shop.html">Shop</a>
       <a href="/privacy.html">Privacy</a>
     </div>
-    <div class="footer-copy">© 2026 SteedSize</div>
+    <div class="footer-copy">© 2026 Francesca Griffiths, trading as SteedSize</div>
     <div class="footer-disc">SteedSize recommendations are based on widely used equestrian guidelines and are provided as general guidance only. They do not constitute professional veterinary or equestrian advice. Always use your own judgement and consult a qualified professional if you have any concerns about your horse's welfare.</div>
   </div>
 </footer>
@@ -2017,17 +2062,19 @@ function renderProducts(dayIdx){
   let nightRec, dayRec, barTitle, barSub, fbClass, fbIcon, fbMsg, recWet=false;
 
   if (using7Day) {
-    // DEFAULT: 7-day average mode
-    const avgTemp = get7DayAvgTemp();
-    const avgWind = wData.daily.wind_speed_10m_max?.slice(1,8).reduce((a,b)=>a+b,0)/7||0;
-    const avgRain = wData.daily.precipitation_probability_max?.slice(1,8).reduce((a,b)=>a+b,0)/7||0;
-    nightRec = rugFromTemp(avgTemp, profile, avgWind, avgRain);
-    dayRec = rugFromTemp(avgTemp + 4, profile, avgWind, avgRain);
-    recWet = avgRain > 60;
-    barTitle = getActiveHorse() ? `Rugs matched for ${getActiveHorse().name}` : 'Rugs matched to your next 7 nights';
-    barSub = `${wData.locName} · avg ${Math.round(avgTemp)}°C overnight · ${profile.coat==='unclipped'?'Full coat':profile.coat+' clip'}`;
+    // DEFAULT: match TONIGHT (day 0) so the shop aligns with the weather card's recommendation
+    const nt = wData.daily.temperature_2m_min[0];
+    const dt = wData.daily.temperature_2m_max[0];
+    const wind = wData.daily.wind_speed_10m_max?.[0] || 0;
+    const rain = wData.daily.precipitation_probability_max?.[0] || 0;
+    nightRec = rugFromTemp(nt, profile, wind, rain);
+    dayRec = rugFromTemp(dt, profile, wind, rain);
+    recWet = rain > 60;
+    barTitle = getActiveHorse() ? `Rugs matched for ${getActiveHorse().name}` : "Rugs matched to tonight's forecast";
+    barSub = `${wData.locName} · ${Math.round(nt)}°C overnight · ${profile.coat==='unclipped'?'Full coat':profile.coat+' clip'}`;
 
-    // Forward banner — look for upcoming cold snaps
+    // Forward banner — still look ahead for upcoming cold snaps (a heads-up to order in time)
+    const avgTemp = get7DayAvgTemp();
     const coldNight = wData.daily.temperature_2m_min.slice(1,8).reduce((min,t)=>t<min?t:min, 99);
     const coldIdx = wData.daily.temperature_2m_min.slice(1,8).findIndex(t=>t===coldNight) + 1;
     const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -2036,14 +2083,14 @@ function renderProducts(dayIdx){
 
     if (coldNight < 2) {
       fbClass='fb-alert'; fbIcon='❄️';
-      const urgency = coldIdx <= 3 ? 'Order now to ensure delivery in time.' : 'You have time to order — delivery is usually 2–3 days.';
-      fbMsg=`<strong>Cold snap coming ${coldDayName} (${Math.round(coldNight)}°C).</strong> ${urgency} Rugs are sorted by best match for your coldest nights ahead.`;
+      const urgency = coldIdx <= 3 ? 'order now to be ready in time.' : "delivery is usually 2–3 days, so there's time to order.";
+      fbMsg=`<strong>Heads up — a cold snap is forecast ${coldDayName} (${Math.round(coldNight)}°C).</strong> The rugs below match tonight; if you'll need something heavier soon, ${urgency}`;
     } else if (avgTemp < 5) {
       fbClass='fb-cold'; fbIcon='🧣';
-      fbMsg=`<strong>Cold week ahead — averaging ${Math.round(avgTemp)}°C overnight.</strong> These rugs are your best match for the next 7 nights. Tap any day in the forecast to see a specific night.`;
+      fbMsg=`<strong>Cold week ahead — averaging ${Math.round(avgTemp)}°C overnight.</strong> The rugs below match tonight. Tap any day in the 7-day forecast to plan for a specific night.`;
     } else {
       fbClass='fb-warm'; fbIcon='✅';
-      fbMsg=`<strong>Mild week ahead — averaging ${Math.round(avgTemp)}°C overnight.</strong> Rugs sorted by best match for your conditions. Tap any day in the forecast to plan ahead.`;
+      fbMsg=`<strong>The rugs below match tonight's recommendation.</strong> Tap any day in the 7-day forecast to plan ahead for cooler nights.`;
     }
   } else {
     // OVERRIDE: specific day selected
@@ -2462,6 +2509,13 @@ function sgShowResult(){
   document.getElementById('restart-row').classList.add('show');
 }
 
+function toggleFitCheck(){
+  var a=document.getElementById('fit-accordion');
+  if(!a) return;
+  var open=a.classList.toggle('open');
+  var btn=a.querySelector('.fit-acc-header');
+  if(btn) btn.setAttribute('aria-expanded', open?'true':'false');
+}
 function sgRestart(){
   ['size-result','adv-1','adv-2','tips-card','restart-row'].forEach(id=>document.getElementById(id).classList.remove('show'));
   document.getElementById('step-prog-fill').style.width='0%';
