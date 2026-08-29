@@ -141,18 +141,18 @@ footer{background:var(--mud);padding:24px 20px;border-top:1px solid rgba(255,255
   <a class="nav-logo" href="/"><div class="nav-logo-text">Steed<span>Size</span></div></a>
   <div class="nav-right">
     <div class="nav-links">
-      <a href="/">Home</a>
+      <a href="/">Rug tool</a>
       <a href="/about.html">About</a>
       <a href="/blog.html">Blog</a>
       <a href="/shop.html">Shop</a>
       <a href="/profile.html" class="active">Profiles</a>
     </div>
-    <a class="profile-pill" href="/"><span>🐴</span><span class="pp-name">Rug tool</span></a>
+    <a class="profile-pill" href="/" id="nav-profile-pill"><span>🐴</span><span class="pp-name" id="pp-name">My horses</span></a>
     <button class="hamburger" id="hamburger-btn" onclick="toggleHamburger()" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="mobile-menu" id="mobile-menu">
-  <a href="/" onclick="closeMobileMenu()">Home</a>
+  <a href="/" onclick="closeMobileMenu()">Rug tool</a>
   <a href="/about.html" onclick="closeMobileMenu()">About</a>
   <a href="/blog.html" onclick="closeMobileMenu()">Blog</a>
   <a href="/shop.html" onclick="closeMobileMenu()">Shop</a>
@@ -320,7 +320,7 @@ footer{background:var(--mud);padding:24px 20px;border-top:1px solid rgba(255,255
 <footer>
   <div class="footer-inner">
     <div class="footer-links">
-      <a href="/">Home</a><a href="/about.html">About</a><a href="/blog.html">Blog</a><a href="/shop.html">Shop</a>
+      <a href="/">Rug tool</a><a href="/about.html">About</a><a href="/blog.html">Blog</a><a href="/shop.html">Shop</a>
       <a href="/privacy.html">Privacy</a>
     </div>
     <div class="footer-copy">© 2026 Francesca Griffiths, trading as SteedSize</div>
@@ -360,6 +360,11 @@ function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replac
 
 function renderSwitcher(){
   var sw=document.getElementById('switcher');
+  var pill=document.getElementById('pp-name');
+  if(pill){
+    var a=active();
+    pill.textContent = a ? (a.name || 'Unnamed') : 'My horses';
+  }
   if(horses.length===0){sw.innerHTML='';return;}
   var html='';
   horses.forEach(function(h){
