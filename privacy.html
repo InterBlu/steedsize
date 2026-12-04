@@ -19,20 +19,19 @@
 body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--mud);}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(61,46,30,0.96);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(245,230,204,0.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 16px rgba(61,46,30,0.18);}
 .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer;position:relative;z-index:110;}
 .nav-logo-mark{width:26px;height:26px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;}
-.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--cream);font-weight:600;letter-spacing:0.02em;}
-.nav-logo-text span{color:var(--gold);font-style:italic;}
+.nav-logo-img{height:34px;width:auto;display:block;}
 .nav-right{display:flex;align-items:center;gap:12px;}
 .nav-links{display:flex;gap:20px;align-items:center;}
-.nav-links a{font-size:13px;color:var(--mist);text-decoration:none;transition:color 0.2s;}
-.nav-links a:hover{color:var(--cream);}
-.profile-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:20px;padding:5px 12px;cursor:pointer;transition:all 0.2s;}
-.profile-pill:hover{background:rgba(255,255,255,0.14);}
+.nav-links a{font-size:14px;color:var(--mud);text-decoration:none;transition:color 0.2s;}
+.nav-links a:hover{color:var(--bark);}
+.profile-pill{display:flex;align-items:center;gap:6px;background:rgba(61,46,30,0.06);border:1px solid rgba(61,46,30,0.14);border-radius:20px;padding:5px 12px;cursor:pointer;transition:all 0.2s;}
+.profile-pill:hover{background:rgba(61,46,30,0.11);}
 .pp-icon{font-size:14px;}
-.pp-name{font-size:12px;color:var(--cream);font-weight:500;}
-.pp-edit{font-size:10px;color:var(--mist);margin-left:2px;}
+.pp-name{font-size:12px;color:var(--mud);font-weight:500;}
+.pp-edit{font-size:10px;color:var(--bark-light-aa);margin-left:2px;}
 @media(max-width:580px){.nav-links{display:none;}}
 
 /* HERO */
@@ -114,15 +113,15 @@ footer{background:var(--mud);padding:24px 20px;border-top:1px solid rgba(255,255
 
 /* HAMBURGER MENU */
 .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;margin-left:8px;z-index:101;}
-.hamburger span{display:block;width:22px;height:2px;background:var(--cream);border-radius:2px;transition:all 0.3s;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--mud);border-radius:2px;transition:all 0.3s;}
 .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
 .hamburger.open span:nth-child(2){opacity:0;}
 .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(61,46,30,0.98);backdrop-filter:blur(16px);padding:16px 20px 20px;z-index:99;border-bottom:1px solid rgba(255,255,255,0.08);flex-direction:column;gap:0;}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:rgba(250,248,244,0.98);backdrop-filter:blur(16px);padding:16px 20px 20px;z-index:99;box-shadow:0 6px 16px rgba(61,46,30,0.15);flex-direction:column;gap:0;}
 .mobile-menu.open{display:flex;}
-.mobile-menu a{font-size:15px;color:var(--mist);text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.06);transition:color 0.2s;font-family:'Outfit',sans-serif;}
+.mobile-menu a{font-size:15px;color:var(--bark);text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(61,46,30,0.08);transition:color 0.2s;font-family:'Outfit',sans-serif;}
 .mobile-menu a:last-child{border-bottom:none;}
-.mobile-menu a:hover{color:var(--cream);}
+.mobile-menu a:hover{color:var(--mud);}
 @media(max-width:580px){
   .hamburger{display:flex;}
   .nav-links{display:none !important;}
@@ -134,7 +133,7 @@ footer{background:var(--mud);padding:24px 20px;border-top:1px solid rgba(255,255
 <!-- NAV -->
 <nav>
   <a class="nav-logo" href="/">
-    <div class="nav-logo-text">Steed<span>Size</span></div>
+    <img src="steedsize-nav-logo.png" alt="SteedSize (Beta)" class="nav-logo-img">
   </a>
   <div class="nav-right">
     <div class="nav-links">
